@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Matrix | Software and Application Development, Gujarat, India</title>
+<meta name="description" content="The Matrix is a software and application development brand from Gujarat, India, building practical, reliable and user-friendly digital solutions including FileKit, NetMeter and WiFiKeeper.">
+<meta name="theme-color" content="#070b1a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Matrix | Technology That Moves You Forward.">
+<meta property="og:description" content="Practical, reliable and user-friendly software and Android applications from Gujarat, India.">
+<meta property="og:site_name" content="The Matrix">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b1a'/%3E%3Cpath d='M7 24V8l9 10 9-10v16' fill='none' stroke='%2354e1d0' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#070b1a; --ink:#eef2ff; --muted:#a3adc9;
+  --cyan:#54e1d0; --violet:#8a7bff; --rose:#ff8fb1;
+  --glass:rgba(255,255,255,.06); --glass-2:rgba(255,255,255,.1);
+  --line:rgba(255,255,255,.14);
+  --font:"Avenir Next","Segoe UI Variable","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --radius:22px; --wrap:1120px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.65;overflow-x:hidden;font-size:1.0625rem}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--cyan);color:#04101a;padding:10px 16px;border-radius:10px;z-index:100;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+
+/* background */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(1200px 700px at 85% -10%,#1c1850 0%,transparent 60%),
+  radial-gradient(900px 600px at -10% 40%,#0b2a3d 0%,transparent 60%),var(--bg)}
+.bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;will-change:transform}
+.bg i:nth-child(1){width:420px;height:420px;background:var(--violet);top:8%;right:-120px;animation:drift 26s ease-in-out infinite alternate}
+.bg i:nth-child(2){width:360px;height:360px;background:#16b8b0;bottom:6%;left:-120px;animation:drift 32s ease-in-out infinite alternate-reverse}
+.bg i:nth-child(3){width:260px;height:260px;background:var(--rose);top:55%;right:25%;opacity:.18;animation:drift 38s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(-60px,50px,0) scale(1.12)}}
+
+/* layout */
+.wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
+section{padding:clamp(72px,10vw,128px) 0}
+h2{font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.15;letter-spacing:-.02em;font-weight:700;max-width:20ch}
+.lead{color:var(--muted);max-width:60ch;margin-top:18px}
+.glass{background:linear-gradient(145deg,var(--glass-2),var(--glass));border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 18px 50px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.14)}
+@supports((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass,.nav-bar{-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass,.nav-bar{background:rgba(18,24,52,.92)}
+}
+
+/* nav */
+header{position:fixed;top:12px;left:0;right:0;z-index:50}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 14px 10px 20px;border-radius:999px;
+  background:rgba(12,17,40,.55);border:1px solid var(--line);box-shadow:0 10px 40px -15px #000}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;text-decoration:none;font-size:1.1rem}
+.brand svg{width:28px;height:28px}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:8px 16px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.95rem;transition:background .25s,color .25s}
+nav a:hover,nav a.on{color:var(--ink);background:rgba(255,255,255,.09)}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;padding:0}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;margin:auto;position:relative;transition:transform .3s,background .3s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger[aria-expanded=true] span{background:transparent}
+.burger[aria-expanded=true] span::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none;font-size:1rem;
+  border:1px solid var(--line);transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(120deg,var(--cyan),var(--violet));color:#050a1a;border-color:transparent;box-shadow:0 10px 30px -10px rgba(110,140,255,.7)}
+.btn.primary:hover{box-shadow:0 16px 36px -10px rgba(110,140,255,.9)}
+.btn.ghost{background:var(--glass);color:var(--ink)}
+.btn.ghost:hover{background:var(--glass-2)}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:130px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+h1{font-size:clamp(2.6rem,6.6vw,5rem);line-height:1.04;letter-spacing:-.035em;font-weight:750;max-width:12ch}
+.hero p.lead{font-size:1.15rem}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.lattice{position:relative;aspect-ratio:1;width:min(100%,460px);margin-inline:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:22px;transform:perspective(900px) rotateX(14deg) rotateZ(-8deg)}
+.lattice b{border-radius:14px;background:var(--glass);border:1px solid var(--line);animation:glow 6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes glow{0%,70%,100%{background:var(--glass);box-shadow:none}35%{background:linear-gradient(135deg,rgba(84,225,208,.55),rgba(138,123,255,.55));box-shadow:0 0 28px rgba(110,160,255,.55)}}
+.core{position:absolute;inset:30% 22%;border-radius:26px;display:grid;place-items:center;transform:translateZ(60px);animation:float 7s ease-in-out infinite}
+.core svg{width:56%;height:auto;filter:drop-shadow(0 0 14px rgba(84,225,208,.6))}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.pillars{padding:8px 32px}
+.pillars div{padding:26px 0}
+.pillars div+div{border-top:1px solid var(--line)}
+h3{font-size:1.25rem;letter-spacing:-.01em;line-height:1.3}
+.pillars p,.card p,.svc p{color:var(--muted);margin-top:8px}
+
+/* products */
+.head{margin-bottom:48px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{padding:30px;display:flex;flex-direction:column;transition:transform .35s,border-color .35s,box-shadow .35s}
+.card:hover{transform:translateY(-8px);border-color:rgba(138,123,255,.6);box-shadow:0 30px 60px -25px rgba(100,110,255,.55),inset 0 1px 0 rgba(255,255,255,.18)}
+.art{height:130px;border-radius:16px;margin-bottom:26px;display:grid;place-items:center;background:radial-gradient(circle at 50% 120%,rgba(138,123,255,.3),transparent 70%),rgba(5,8,24,.45);border:1px solid var(--line);overflow:hidden}
+.tag{margin-top:auto;padding-top:22px;color:var(--cyan);font-size:.92rem}
+/* filekit art */
+.fk{position:relative;width:64px;height:78px}
+.fk::before,.fk::after{content:"";position:absolute;border-radius:10px;border:1.5px solid rgba(255,255,255,.4)}
+.fk::before{inset:0;transform:translate(-14px,6px) rotate(-8deg);background:rgba(138,123,255,.25)}
+.fk::after{inset:0;transform:translate(10px,0) rotate(6deg);background:linear-gradient(160deg,rgba(84,225,208,.55),rgba(138,123,255,.4))}
+.fk i{position:absolute;z-index:2;left:50%;top:52%;width:22px;height:16px;margin:-6px 0 0 -3px;border-radius:4px;background:#fff}
+.fk i::before{content:"";position:absolute;left:4px;top:-11px;width:10px;height:12px;border:3px solid #fff;border-bottom:0;border-radius:8px 8px 0 0}
+/* netmeter art */
+.nm{display:flex;align-items:flex-end;gap:9px;height:76px}
+.nm i{width:14px;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--cyan),var(--violet));animation:bar 4.5s ease-in-out infinite;animation-delay:var(--d);height:var(--h)}
+@keyframes bar{50%{transform:scaleY(.72);transform-origin:bottom}}
+/* wifi art */
+.wf{position:relative;width:96px;height:64px;overflow:hidden}
+.wf i{position:absolute;left:50%;bottom:-48px;border-radius:50%;border:5px solid transparent;border-top-color:var(--cyan);transform:translateX(-50%);opacity:.9}
+.wf i:nth-child(1){width:96px;height:96px;bottom:-34px;border-top-color:var(--violet)}
+.wf i:nth-child(2){width:62px;height:62px;bottom:-22px}
+.wf i:nth-child(3){width:30px;height:30px;bottom:-10px;border-top-color:#fff}
+
+/* services */
+.svcs{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.svc{padding:30px 32px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s}
+.svc::before{content:"";position:absolute;left:32px;top:0;width:48px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .4s}
+.svc:hover{transform:translateY(-6px);border-color:rgba(84,225,208,.5)}
+.svc:hover::before{width:110px}
+
+/* contact */
+.contact{padding:clamp(40px,7vw,72px);text-align:center;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:-40% 20% auto;height:300px;background:radial-gradient(closest-side,rgba(138,123,255,.35),transparent);pointer-events:none}
+.contact h2{margin-inline:auto;position:relative}
+.contact .lead{margin-inline:auto;position:relative}
+.details{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 40px;margin:34px 0;position:relative;color:var(--muted)}
+.details strong{display:block;color:var(--ink);font-weight:600}
+.details a{text-decoration:none;border-bottom:1px solid var(--line)}
+.details a:hover{border-color:var(--cyan)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 36px;background:rgba(5,8,22,.55)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.foot p{color:var(--muted);max-width:36ch;margin-top:14px;font-size:.98rem}
+.foot h3{font-size:1rem;margin-bottom:12px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{color:var(--muted);text-decoration:none;transition:color .2s}
+.foot a:hover{color:var(--ink)}
+.copy{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--rd,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* responsive */
+@media(max-width:960px){
+  .hero .wrap,.about-grid{grid-template-columns:1fr}
+  .hero{min-height:auto}
+  .lattice{width:min(100%,360px);order:-1;margin-bottom:10px}
+  .cards{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .burger{display:block}
+  nav{position:absolute;left:0;right:0;top:calc(100% + 10px)}
+  nav ul{flex-direction:column;padding:10px;border-radius:24px;background:rgba(12,17,40,.94);border:1px solid var(--line);
+    visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
+  nav ul.open{visibility:visible;opacity:1;transform:none}
+  nav a{padding:14px 18px}
+  .svcs{grid-template-columns:1fr}
+  .hero{padding-top:110px}
+}
+@media(max-width:480px){.foot{grid-template-columns:1fr}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header>
+  <div class="wrap nav-bar">
+    <a class="brand" href="#home" aria-label="The Matrix, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#54e1d0"/><stop offset="1" stop-color="#8a7bff"/></linearGradient></defs><path d="M5 26V7l11 12L27 7v19" fill="none" stroke="url(#lg)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      The Matrix
+    </a>
+    <nav aria-label="Main">
+      <ul id="menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div>
+        <h1>Technology That Moves You Forward.</h1>
+        <p class="lead">The Matrix is a software and application development brand from Gujarat, India. We build practical, reliable and user-friendly digital solutions for everyday needs.</p>
+        <div class="cta">
+          <a class="btn primary" href="#products">Explore Our Products</a>
+          <a class="btn ghost" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+      <div class="lattice" aria-hidden="true" id="lattice">
+        <div class="core glass"><svg viewBox="0 0 32 32"><path d="M5 26V7l11 12L27 7v19" fill="none" stroke="#54e1d0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="wrap about-grid">
+      <div class="rv">
+        <h2 id="about-h">Software built to be dependable and easy to use.</h2>
+        <p class="lead">The Matrix is a software and application development brand focused on building practical, reliable and user-friendly digital solutions. We care about tools that do their job well and stay out of the way.</p>
+      </div>
+      <div class="glass pillars rv" style="--rd:.1s">
+        <div><h3>Our vision</h3><p>A world where everyday software feels simple, respects its users and genuinely helps them get things done.</p></div>
+        <div><h3>Our mission</h3><p>To design and build useful applications that solve real problems with clarity, quality and care.</p></div>
+        <div><h3>Our approach</h3><p>We start with the problem a person actually has, keep each product focused, and refine the interface until it feels natural. Reliability and clean engineering come before feature count.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" aria-labelledby="products-h">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 id="products-h">Our products</h2>
+        <p class="lead">Focused utilities designed around everyday tasks on your device.</p>
+      </div>
+      <div class="cards">
+        <article class="card glass rv">
+          <div class="art" aria-hidden="true"><div class="fk"><i></i></div></div>
+          <h3>FileKit</h3>
+          <p>An all-in-one offline file utility designed to simplify file management and conversion. Built to work without an internet connection, so your files stay private on your device.</p>
+          <span class="tag">Offline and private</span>
+        </article>
+        <article class="card glass rv" style="--rd:.1s">
+          <div class="art" aria-hidden="true"><div class="nm"><i style="--h:30px;--d:0s"></i><i style="--h:52px;--d:.4s"></i><i style="--h:38px;--d:.8s"></i><i style="--h:70px;--d:1.2s"></i><i style="--h:46px;--d:1.6s"></i></div></div>
+          <h3>NetMeter</h3>
+          <p>A data usage history application that helps you understand and monitor your network data consumption over time.</p>
+          <span class="tag">Usage history</span>
+        </article>
+        <article class="card glass rv" style="--rd:.2s">
+          <div class="art" aria-hidden="true"><div class="wf"><i></i><i></i><i></i></div></div>
+          <h3>WiFiKeeper</h3>
+          <p>A Wi-Fi connectivity utility designed to help you maintain your Wi-Fi connection.</p>
+          <span class="tag">Stay connected</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 id="services-h">What we do</h2>
+        <p class="lead">From first idea to finished interface, we build software with attention to detail.</p>
+      </div>
+      <div class="svcs">
+        <article class="svc glass rv"><h3>Android Application Development</h3><p>Native Android apps that are fast, stable and designed for real daily use.</p></article>
+        <article class="svc glass rv" style="--rd:.08s"><h3>Software Development</h3><p>Clean, maintainable software built around the needs of the people who use it.</p></article>
+        <article class="svc glass rv" style="--rd:.16s"><h3>UI/UX Design</h3><p>Clear, accessible interfaces and user flows that make complex tasks feel simple.</p></article>
+        <article class="svc glass rv" style="--rd:.24s"><h3>Digital Solutions</h3><p>Practical digital tools that turn everyday problems into straightforward solutions.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="contact glass rv">
+        <h2 id="contact-h">Let's Build Something Great.</h2>
+        <p class="lead">Have a project in mind or a question about our products? Send us an email.</p>
+        <div class="details">
+          <p><strong>Email</strong><a href="mailto:help.thematrix@gmail.com">help.thematrix@gmail.com</a></p>
+          <p><strong>Location</strong>Gujarat, India</p>
+        </div>
+        <a class="btn primary" href="mailto:help.thematrix@gmail.com">Email The Matrix</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#home">The Matrix</a>
+        <p>A software and application development brand from Gujarat, India, building practical and user-friendly digital solutions.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:help.thematrix@gmail.com">help.thematrix@gmail.com</a></li>
+          <li>Gujarat, India</li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">&copy; <span id="year">2026</span> The Matrix. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=document,root=d.documentElement;
+  d.getElementById('year').textContent=new Date().getFullYear();
+
+  // lattice cells
+  var lat=d.getElementById('lattice');
+  for(var i=0;i<36;i++){var b=d.createElement('b');b.style.setProperty('--d',((i*37)%60)/10+'s');lat.insertBefore(b,lat.lastElementChild);}
+
+  // mobile menu
+  var btn=d.querySelector('.burger'),menu=d.getElementById('menu');
+  function setMenu(open){menu.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);btn.setAttribute('aria-label',open?'Close menu':'Open menu');}
+  btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true');});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A')setMenu(false);});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'){setMenu(false);}});
+  d.addEventListener('click',function(e){if(!e.target.closest('.nav-bar'))setMenu(false);});
+
+  // reveal on scroll
+  var items=d.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    root.classList.add('js');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el){io.observe(el);});
+  }
+
+  // active nav link
+  var links=[].slice.call(d.querySelectorAll('nav a'));
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+    d.querySelectorAll('main section[id]').forEach(function(s){so.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>
